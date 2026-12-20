@@ -24,7 +24,6 @@
 #include <unistd.h>
 
 #if defined(__APPLE__)
-#include <limits.h>
 #include <mach-o/dyld.h>
 #include <sys/sysctl.h>
 #endif
@@ -574,13 +573,13 @@ static bool gui_launch(int argc, char **argv) {
 }
 
 static int gui_open_terminal(int argc, char **argv) {
-    char exe[PATH_MAX];
+    char exe[4096];
     uint32_t size = sizeof exe;
     if (_NSGetExecutablePath(exe, &size) != 0) {
         fprintf(stderr, "minioncli: cannot locate own executable\n");
         return 5;
     }
-    char real[PATH_MAX];
+    char real[4096];
     const char *self = realpath(exe, real) ? real : exe;
     /* Build: '<self>' [args...|doctor]; printf ...; read */
     char shell[8192];
