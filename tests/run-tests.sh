@@ -18,7 +18,7 @@ check() { # name expected_exit expected_substring command...
     echo "  output: $out"
 }
 
-./build.sh >/dev/null 2>&1
+sh ./build.sh >/dev/null 2>&1
 if [ $? -eq 0 ]; then PASS=$((PASS+1)); echo "PASS build"; else FAIL=$((FAIL+1)); echo "FAIL build"; fi
 
 M=./build/minioncli
