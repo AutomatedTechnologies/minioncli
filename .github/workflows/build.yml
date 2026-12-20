@@ -1,0 +1,22 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Harness
+        run: sh tests/run-tests.sh
+      - name: Package and identity gate
+        run: python3 tools/package.py
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinionCLI-0.1.0
+          path: dist/MinionCLI-0.1.0.zip
+          if-no-files-found: error
