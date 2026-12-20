@@ -79,7 +79,7 @@ def main():
              "minos 10.13" in r.stdout)
         r = run("vtool", "-show-build", str(exe))
         print("vtool:", r.stdout.strip().replace("\n", " | "))
-        gate("vtool-minos-10.13", "minos 10.13" in r.stdout)
+        gate("vtool-minos-10.13", "minos 10.13" in r.stdout or "version 10.13" in r.stdout)
         r = run("file", str(exe))
         print("file:", r.stdout.strip())
         env = dict(os.environ, MINIONCLI_SIMULATE_GUI="1", MINIONCLI_DRYRUN="1")
