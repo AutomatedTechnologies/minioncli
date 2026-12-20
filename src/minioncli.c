@@ -11,7 +11,11 @@
  * stderr; exit 0 ok, 2 usage, 3 input/check failure,
  * 4 dependency unavailable, 5 internal.
  */
+#if defined(__APPLE__)
+#define _DARWIN_C_SOURCE 1
+#else
 #define _POSIX_C_SOURCE 200809L
+#endif
 
 #include <ctype.h>
 #include <errno.h>
